@@ -1,0 +1,25 @@
+ Your compute automatically wakes up when you interact with it. Here are the ways to activate an idle compute:[(1)](https://neon.com/docs/guides/scale-to-zero-guide#monitor-scale-to-zero)
+
+- **Connect from a client** (like psql)[(1)](https://neon.com/docs/guides/scale-to-zero-guide#monitor-scale-to-zero)
+- **Run a query** from the Neon SQL Editor[(1)](https://neon.com/docs/guides/scale-to-zero-guide#monitor-scale-to-zero)
+- **Access via the Neon API**[(1)](https://neon.com/docs/guides/scale-to-zero-guide#monitor-scale-to-zero)
+
+The compute reactivates automatically within a few hundred milliseconds.[(2)](https://neon.com/docs/introduction/scale-to-zero)
+
+## Using the API to wake it up
+
+You can also use the Neon API's **Start endpoint** method specifically to activate a suspended compute.[(1)](https://neon.com/docs/guides/scale-to-zero-guide#monitor-scale-to-zero) Here's how:[(3)](https://api-docs.neon.tech/reference/startprojectendpoint)
+
+```bash
+curl --request POST \
+     --url https://console.neon.tech/api/v2/projects/{project_id}/endpoints/{endpoint_id}/start \
+     --header 'accept: application/json' \
+     --header 'authorization: Bearer $NEON_API_KEY'
+```
+[(3)](https://api-docs.neon.tech/reference/startprojectendpoint)
+
+You'll need your project ID and endpoint ID (which has an `ep-` prefix).[(3)](https://api-docs.neon.tech/reference/startprojectendpoint)
+
+## Monitoring the wake-up
+
+You can watch your compute status change from **Idle** to **Active** on the **Branches** page in the Neon Console or in the **Branches** widget on your Dashboard.[(1)](https://neon.com/docs/guides/scale-to-zero-guide#monitor-scale-to-zero)
